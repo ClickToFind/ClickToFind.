@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click To Find | 5^ Cuppari Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a; --secondary: #3b82f6; --bg: #f8fafc;
+            --white: #ffffff; --text: #1e293b; --accent: #6366f1;
+        }
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        nav { background: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .logo { display: flex; align-items: center; cursor: pointer; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .logo img { height: 35px; margin-right: 10px; border-radius: 5px; }
+
+        .section { display: none; padding: 40px 5%; animation: fadeIn 0.4s ease-out; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .card { background: var(--white); padding: 40px 20px; border-radius: 24px; text-align: center; cursor: pointer; border: 1px solid #e2e8f0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card:hover { border-color: var(--secondary); transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .card h2 { font-size: 3rem; margin-bottom: 10px; }
+
+        .about-container { max-width: 850px; margin: 0 auto; background: var(--white); padding: 50px; border-radius: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .about-header { text-align: center; margin-bottom: 40px; }
+        .about-header h2 { color: var(--secondary); font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px; }
+        .about-item { padding: 20px; text-align: center; background: #f1f5f9; border-radius: 15px; }
+        .about-item span { font-size: 1.5rem; display: block; margin-bottom: 10px; }
+        .about-item h4 { margin: 0; color: var(--primary); }
+
+        #quiz-box { max-width: 600px; margin: 0 auto; background: var(--white); padding: 35px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1); position: relative; }
+        .btn-opt { width: 100%; padding: 16px; margin-bottom: 12px; border: 2px solid #f1f5f9; border-radius: 14px; background: white; text-align: left; cursor: pointer; font-size: 1rem; font-weight: 500; transition: 0.2s; }
+        .btn-opt:hover { background: #eff6ff; border-color: var(--secondary); }
+
+        /* TASTO INDIETRO */
+        .btn-back { background: none; border: none; color: var(--secondary); cursor: pointer; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; margin-bottom: 15px; padding: 0; transition: 0.2s; }
+        .btn-back:hover { opacity: 0.7; }
+
+        .progress { width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; margin-bottom: 20px; }
+        .fill { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--accent)); width: 0%; transition: 0.5s; border-radius: 10px; }
+
+        .result-ui { text-align: center; }
+        .product-title { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 20px 0; letter-spacing: -1px; }
+        .buy-now { display: block; background: #ff9900; color: white; padding: 18px; border-radius: 15px; text-decoration: none; font-weight: 800; margin-top: 25px; transition: 0.3s; }
+        .buy-now:hover { background: #e68a00; transform: scale(1.03); }
+        
+        footer { text-align: center; padding: 60px 20px; font-size: 0.85rem; color: #64748b; font-weight: 500; }
+        @media (max-width: 600px) { .about-container { padding: 30px 20px; } .logo span { display: none; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="logo" onclick="showSection('home')">
+        <img src="logo.jpg" alt="Logo">
+        <span>CLICK TO FIND</span>
+    </a>
+    <div onclick="showSection('about')" style="cursor:pointer; font-weight:700; font-size:0.9rem; color: var(--secondary); letter-spacing: 1px;">CHI SIAMO</div>
+</nav>
+
+<section id="home" class="section active">
+    <div style="text-align:center; margin-bottom:50px;">
+        <h1 style="font-size: 2.8rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Trova il tuo prodotto.</h1>
+        <p style="font-size: 1.1rem; color: #64748b;">Un algoritmo intelligente per guidarti tra le migliori scelte di mercato.</p>
+    </div>
+    <div class="grid">
+        <div class="card" onclick="startQuiz('tech')"><h2>💻</h2><h3>Tech</h3><p>Hardware & Gadget Pro</p></div>
+        <div class="card" onclick="startQuiz('home')"><h2>🏠</h2><h3>Home</h3><p>Design & Domotica</p></div>
+        <div class="card" onclick="startQuiz('outdoor')"><h2>⛰️</h2><h3>Outdoor</h3><p>Sport & Escursioni</p></div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="about-container">
+        <div class="about-header">
+            <h2>Classe 5^ Cuppari-Salvati</h2>
+            <p>Siamo gli studenti dell'Istituto "Cuppari-Salvati" di Jesi. Questo portale rappresenta la nostra visione del commercio digitale nel 2026.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-item"><span>🎯</span><h4>Precisione</h4></div>
+            <div class="about-item"><span>🔍</span><h4>Ricerca</h4></div>
+            <div class="about-item"><span>🎓</span><h4>Passione</h4></div>
+        </div>
+        <button class="btn-opt" style="text-align:center; font-weight:800; margin-top: 40px; background: var(--secondary); color: white; border: none;" onclick="showSection('home')">TORNA ALLA HOME</button>
+    </div>
+</section>
+
+<section id="quiz" class="section">
+    <div id="quiz-box">
+        <button id="back-btn" class="btn-back" onclick="prev()" style="display:none;">← INDIETRO</button>
+        <div class="progress"><div id="fill" class="fill"></div></div>
+        <div id="quiz-content"></div>
+    </div>
+</section>
+
+<footer>Istituto "Cuppari-Salvati" - Jesi (AN) | 2026</footer>
+
+<script>
+    let step = 0; let cat = ''; let path = [];
+
+    const questions = {
+        tech: [
+            { q: "Qual è il tuo sistema operativo preferito?", o: ["Windows", "macOS", "Linux", "iOS/Android"] },
+            { q: "Cosa cerchi principalmente?", o: ["Potenza", "Portabilità", "Design", "Prezzo"] },
+            { q: "Uso principale?", o: ["Lavoro Office", "Gaming", "Grafica/Video", "Studio"] },
+            { q: "Di quanta memoria hai bisogno?", o: ["256GB", "512GB", "1TB", "2TB+"] },
+            { q: "Tipo di schermo?", o: ["4K Alta Res", "Ultra-wide", "Standard", "Touchscreen"] },
+            { q: "Accessorio fondamentale?", o: ["Mouse", "Cuffie", "Tastiera", "Webcam"] },
+            { q: "Il tuo stile?", o: ["Minimal", "RGB/Gaming", "Professionale", "Vintage"] },
+            { q: "Connettività?", o: ["Solo Wi-Fi", "Cavo Ethernet", "5G Integrato", "Multi-porta"] },
+            { q: "Importanza della batteria?", o: ["Fondamentale", "Importante", "Media", "Non importa"] },
+            { q: "Budget massimo?", o: ["Sotto 500€", "500-1000€", "1000-2000€", "Oltre 2000€"] }
+        ],
+        home: [
+            { q: "Stanza da migliorare?", o: ["Soggiorno", "Cucina", "Camera", "Studio"] },
+            { q: "Stile d'arredo?", o: ["Moderno", "Nordico", "Industrial", "Rustico"] },
+            { q: "Problema principale?", o: ["Disordine", "Poca Luce", "Aria viziata", "Mancanza relax"] },
+            { q: "Ami la tecnologia smart?", o: ["Tutto automatizzato", "Solo luci/clima", "Poco", "Per niente"] },
+            { q: "Materiale preferito?", o: ["Legno", "Metallo/Vetro", "Tessuto", "Pietra"] },
+            { q: "Colore dominante?", o: ["Bianco/Neutro", "Nero/Grigio", "Legno naturale", "Colori accesi"] },
+            { q: "Dimensione casa?", o: ["Monolocale", "Appartamento", "Grande Villa", "Ufficio"] },
+            { q: "Chi vive lo spazio?", o: ["Solo io", "In coppia", "Famiglia", "Animali"] },
+            { q: "Tempo in casa?", o: ["Sempre (Smartworking)", "Pomeriggio/Sera", "Solo notte", "Weekend"] },
+            { q: "Priorità?", o: ["Estetica", "Funzionalità", "Comfort", "Igiene"] }
+        ],
+        outdoor: [
+            { q: "Meta ideale?", o: ["Alta Montagna", "Mare", "Bosco/Collina", "Deserto"] },
+            { q: "Attività?", o: ["Trekking", "Camping", "Ciclismo", "Survival"] },
+            { q: "Clima preferito?", o: ["Sole/Caldo", "Neve/Gelo", "Pioggia/Fango", "Mite"] },
+            { q: "Durata viaggio?", o: ["Poche ore", "Weekend", "Settimana", "Mesi"] },
+            { q: "Livello esperienza?", o: ["Principiante", "Appassionato", "Esperto", "Guida Pro"] },
+            { q: "Peso attrezzatura?", o: ["Ultraleggero", "Medio", "Pesante/Completo", "Non conta"] },
+            { q: "Dove dormi?", o: ["Tenda", "Rifugio", "Amaca", "Sotto le stelle"] },
+            { q: "Strumento chiave?", o: ["Coltello/Tool", "GPS/Orologio", "Zaino", "Scarponi"] },
+            { q: "Budget?", o: ["Low cost", "Medio", "Premium", "Professionale"] },
+            { q: "Tua paura più grande?", o: ["Freddo", "Perdersi", "Fame/Sete", "Infortuni"] }
+        ]
+    };
+
+    const db = {
+        tech: [
+            { n: "MacBook Pro M3 Max", d: "La workstation definitiva per i professionisti più esigenti." },
+            { n: "Dell XPS 15", d: "Eleganza senza tempo e prestazioni Windows al vertice." },
+            { n: "Razer Blade 16", d: "Il laptop gaming più potente e iconico sul mercato." },
+            { n: "Logitech MX Master 3S", d: "Precisione chirurgica per flussi di lavoro professionali." },
+            { n: "Sony WH-1000XM5", d: "La miglior cancellazione del rumore per i tuoi viaggi." },
+            { n: "iPad Pro M4", d: "Potenza incredibile in uno spessore millimetrico." },
+            { n: "Samsung Odyssey G9", d: "Immersione visiva totale con schermo ultra-curvo." },
+            { n: "Keychron Q1 V2", d: "Qualità costruttiva eccelsa per amanti della scrittura." },
+            { n: "Steam Deck OLED", d: "La tua intera libreria gaming sempre con te." }
+        ],
+        home: [
+            { n: "Dyson V15 Detect", d: "Pulizia profonda guidata dalla tecnologia laser." },
+            { n: "Philips Hue Starter Kit", d: "Illuminazione intelligente per ogni momento della giornata." },
+            { n: "Eames Lounge Chair", d: "Un pezzo di storia del design per il tuo relax." },
+            { n: "Purificatore d'aria Blueair", d: "Tecnologia svedese per un'aria pura e sana." },
+            { n: "Nespresso Creatista Pro", d: "L'arte del caffè direttamente nella tua cucina." },
+            { n: "Sonos Era 300", d: "Suono avvolgente con supporto Dolby Atmos." },
+            { n: "Xiaomi Smart Humidifier", d: "Equilibrio perfetto di umidità per il tuo benessere." },
+            { n: "Lampada Artemide Tolomeo", d: "Design italiano funzionale per la tua scrivania." },
+            { n: "Robot Ecovacs Deebot T20", d: "Automazione totale per pavimenti sempre splendenti." }
+        ],
+        outdoor: [
+            { n: "Garmin Fenix 7 Sapphire", d: "L'alleato indistruttibile per le tue sfide più dure." },
+            { n: "Zaino Osprey Atmos AG 65", d: "Comfort rivoluzionario per lunghe camminate." },
+            { n: "Scarponi La Sportiva Nepal", d: "Standard mondiale per l'alpinismo d'alta quota." },
+            { n: "Tenda MSR Hubba Hubba", d: "Il rifugio leggero preferito dagli escursionisti." },
+            { n: "Guscio Patagonia Torrentshell", d: "Protezione certificata contro le intemperie." },
+            { n: "Fornello Jetboil Flash", d: "Efficienza massima per i tuoi pasti all'aperto." },
+            { n: "Sacco a pelo Ferrino Nightec", d: "Isolamento termico avanzato per climi rigidi." },
+            { n: "Torcia Petzl Swift RL", d: "Illuminazione intelligente e ricaricabile." },
+            { n: "Coltello Victorinox Ranger", d: "L'officina tascabile per ogni emergenza." }
+        ]
+    };
+
+    function startQuiz(c) {
+        cat = c; step = 0; path = [];
+        showSection('quiz'); render();
+    }
+
+    function render() {
+        const qList = questions[cat];
+        const box = document.getElementById('quiz-content');
+        const backBtn = document.getElementById('back-btn');
+        
+        // Mostra/Nascondi tasto indietro
+        backBtn.style.display = (step > 0 && step < 10) ? "block" : "none";
+        
+        document.getElementById('fill').style.width = (step * 10) + "%";
+        
+        if(step >= 10) { finalize(); return; }
+
+        const currentQ = qList[step];
+        box.innerHTML = `
+            <p style="font-size:0.7rem; font-weight:800; color:var(--secondary); text-transform:uppercase; letter-spacing:1px;">Domanda ${step+1} di 10</p>
+            <h2 style="margin:10px 0 25px; font-size:1.35rem; font-weight:800; color: var(--primary);">${currentQ.q}</h2>
+            ${currentQ.o.map((opt, i) => `<button class="btn-opt" onclick="next(${i})">${opt}</button>`).join('')}
+        `;
+    }
+
+    function next(i) { path.push(i); step++; render(); }
+
+    function prev() { 
+        if (step > 0) {
+            path.pop(); 
+            step--; 
+            render(); 
+        }
+    }
+
+    function finalize() {
+        document.getElementById('fill').style.width = "100%";
+        document.getElementById('back-btn').style.display = "none";
+        document.getElementById('quiz-content').innerHTML = `
+            <div style="text-align:center; padding: 20px;">
+                <h3 style="color: var(--secondary);">Analisi in corso...</h3>
+                <div style="border: 4px solid #f3f3f3; border-top: 4px solid var(--secondary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto;"></div>
+            </div>`;
+        setTimeout(showResult, 2000);
+    }
+
+    function showResult() {
+        const hash = path.reduce((acc, val, i) => acc + (val * (i + 1)), 0);
+        const index = hash % (db[cat].length);
+        const res = db[cat][index];
+        const url = "https://www.amazon.it/s?k=" + encodeURIComponent(res.n);
+
+        document.getElementById('quiz-content').innerHTML = `
+            <div class="result-ui">
+                <div style="font-weight:800; color:var(--secondary); font-size:0.75rem; letter-spacing:2px; margin-bottom:10px;">MATCH TROVATO</div>
+                <div class="product-title">${res.n}</div>
+                <p style="color:#64748b; font-size:1rem; margin-bottom:25px;">${res.d}</p>
+                <div style="background:#f8fafc; border: 1px solid #e2e8f0; padding:18px; border-radius:15px; font-size:0.85rem; color: #475569;">
+                    Analisi completata. Il profilo generato corrisponde a questa eccellenza tecnologica.
+                </div>
+                <a href="${url}" target="_blank" class="buy-now">Vedi su Amazon</a>
+                <p onclick="location.reload()" style="margin-top:30px; cursor:pointer; text-decoration:none; font-size:0.85rem; color:#94a3b8; font-weight:700;">RIFAI IL TEST</p>
+            </div>`;
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+</script>
+
+<style> @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } </style>
+
+</body>
+</html>
